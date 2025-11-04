@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Library Manager</title>
+<style>
+body{font-family:Arial;padding:20px;background:#fafafa}
+input{padding:5px;margin:5px}
+button{padding:6px 12px;margin:5px;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin-top:10px}
+th,td{border:1px solid #aaa;padding:8px;text-align:center}
+</style>
+</head>
+<body>
+
+<h2>Library Management System</h2>
+
+<!-- Add Book -->
+<input id="title" placeholder="Book Title">
+<input id="author" placeholder="Author">
+<button onclick="addBook()">Add Book</button>
+
+<br>
+
+<!-- Search book -->
+<input id="search" placeholder="Search Book" onkeyup="filter()">
+
+<!-- Table -->
+<table id="tbl">
+    <thead>
+        <tr><th>#</th><th>Title</th><th>Author</th><th>Remove</th></tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+let books = []
+
+function render(){
+    let tb = document.querySelector("#tbl tbody")
+    tb.innerHTML=""
+    books.forEach((b,i)=>{
+        tb.innerHTML += `<tr>
+            <td>${i+1}</td>
+            <td>${b.title}</td>
+            <td>${b.author}</td>
+            <td><button onclick="removeBook(${i})">X</button></td>
+        </tr>`
+    })
+}
+
+function addBook(){
+    let t = document.getElementById("title").value
+    let a = document.getElementById("author").value
+    if(t==='' || a==='') return alert("Enter both fields")
+    books.push({title:t,author:a})
+    document.getElementById("title").value=""
+    document.getElementById("author").value=""
+    render()
+}
+
+function removeBook(i){
+    books.splice(i,1)
+    render()
+}
+
+function filter(){
+    let f = document.getElementById("search").value.toLowerCase()
+    let tb = document.querySelector("#tbl tbody")
+    Array.from(tb.rows).forEach(r=>{
+        r.style.display = r.innerText.toLowerCase().includes(f)?"":"none"
+    })
+}
+</script>
+
+</body>
+</html>
